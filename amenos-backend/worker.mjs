@@ -1,3 +1,4 @@
+import { coursework } from "../coursework-data.mjs";
 import { instructions } from "./instructions.mjs";
 
 import { greetingReply } from "./greetings.mjs";
@@ -36,7 +37,7 @@ export default {
       let answer = greetingReply(turns.at(-1).content, data.language);
       if (!answer) {
         const messages = [
-          {role: "system", content: instructions + "\nAdditional published portfolio entries (first-person statements are Amen’s):\n" + portfolioNotes.join("\n") + "\nReply language preference: " + data.language},
+          {role: "system", content: instructions + "\nAdditional published portfolio entries (first-person statements are Amen’s):\n" + portfolioNotes.concat(coursework.map(item => [item.title, item.text, item.team, JSON.stringify(item.views || [])].filter(Boolean).join(" "))).join("\n") + "\nReply language preference: " + data.language},
           ...turns.map(({role, content}) => ({role, content}))
         ];
         const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fp8-fast", {

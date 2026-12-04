@@ -197,3 +197,8 @@ section,details{scroll-margin-top:7rem}
 .mini-lab .lit {background:#244b48;color:#adf4e9}
 .original-distribution {width:100%;max-width:48rem;height:auto;display:block}
 #course-work {grid-column:1/-1} #work .course-lab summary {padding:0 0 .85rem} .course-lab summary:focus-visible {outline:2px solid #83ded0;outline-offset:-3px}
+
+.hero-availability {margin:.9rem 0}
+.hero-availability button {display:inline-flex;align-items:center;gap:.65em;max-width:100%;padding:.6em 1em;border:1px solid #236052;border-radius:2rem;background:#0a211f;color:#64e9af;font-family:inherit;font-weight:600;font-size:clamp(.8rem,1vw,1rem);line-height:1.35;text-align:left;cursor:pointer}
+.hero-availability button::before {content:"";width:.58em;height:.58em;flex:none;border-radius:50%;background:#25d99a}
+.hero-availability button:hover,.hero-availability button:focus-visible {background:#11332d;border-color:#64e9af}

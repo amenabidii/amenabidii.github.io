@@ -209,3 +209,13 @@ section,details{scroll-margin-top:7rem}
 .study-options label:has(:checked) {background:#163b39;color:#abf3df;border-color:#69c7ac}
 .study-options input[type=radio] {display:inline-block;width:auto;margin:0;accent-color:#68dbc3}
 .hero-availability button {appearance:none;background-color:#092a25;color:#91ffd3;border:1px solid #30796a}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-availability button::before {
+    animation: availability-glow 2.4s ease-in-out infinite;
+  }
+  @keyframes availability-glow {
+    0%, 100% { box-shadow: 0 0 3px 1px #25d99a55; }
+    50% { box-shadow: 0 0 9px 3px #25d99aaa; }
+  }
+}

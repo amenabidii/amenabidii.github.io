@@ -160,3 +160,14 @@ section,details{scroll-margin-top:7rem}
 .release-notice strong {color:#85eddf}
 .release-notice button {position:absolute;right:.3rem;top:.2rem;background:transparent;color:inherit;border:0;font-size:1.25rem;cursor:pointer}
 @media(max-width:620px){.release-notice{bottom:4.6rem}}
+
+.course-lab {margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.8rem;align-items:start}
+.course-lab h3 {grid-column:1/-1;margin:0}
+.course-lab details {background:#10202a;border:1px solid #354c5a;border-radius:.5rem;padding:1rem;min-width:0}
+.course-lab summary {display:list-item;cursor:pointer}
+.course-lab summary small {color:#7fe1d5;margin-right:.65em}
+.course-lab summary strong {display:block;font-size:1.18rem;margin:.4rem 0 0}
+.course-lab figure {margin:1rem 0;padding:1rem;background:#09151d;border-left:3px solid #72dfd1}
+.course-lab select,.course-lab input,.course-lab meter {display:block;width:100%;margin:.4rem 0 .8rem}
+.course-lab select {background:#142630;color:#eef6f7;padding:.45rem}
+.course-lab figure p {margin:.6rem 0}

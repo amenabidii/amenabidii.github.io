@@ -44,7 +44,7 @@ function experiment(item) {
         (product === 0 ? "The vectors are perpendicular." : "The angle is " + (product > 0 ? "acute." : "obtuse."))));
       return;
     }
-    const [, caption, max, series] = item.views[Number(control.value)];
+    const [, caption, max, series] = item.views[step];
     result.append(element("p", caption));
     if (series) {
       const chart = element("div"); chart.className="course-chart";

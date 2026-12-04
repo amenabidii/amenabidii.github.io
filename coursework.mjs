@@ -10,24 +10,34 @@ function element(tag, text) {
 
 function experiment(item) {
   const box = element("figure");
-  const label = element("label", item.label || "Weight on the second coordinate");
-  const control = element(item.views ? "select" : "input");
+  const control = element(item.views ? "fieldset" : "label");
   const result = element("div");
   result.setAttribute("aria-live", "polite");
+  let input;
   if (item.views) {
-    for (const [i, view] of item.views.entries()) control.add(new Option(view[0], i));
+    control.className = "study-options";
+    control.append(element("legend", item.label));
+    for (const [i, view] of item.views.entries()) {
+      const option = element("label");
+      const radio = element("input");
+      Object.assign(radio, {type:"radio", name:item.id+"-view", value:i, checked:i===0});
+      option.append(radio,view[0]);
+      control.append(option);
+    }
   } else {
-    Object.assign(control, {type:"range", min:"0.25", max:"3", step:"0.25", value:"1"});
+    input = element("input");
+    Object.assign(input,{type:"range", min:"0.25", max:"3", step:"0.01", value:"1"});
+    control.append("Weight on the second coordinate", input);
   }
   const picture = element("img");
   picture.className = "experiment-art"; picture.alt = "";
   function draw() {
-    const step = Number(control.value);
+    const step = Number((input || control.querySelector(":checked")).value);
     picture.src = illustration(item.id, item.id === "ai-learning" ? Math.max(0,step-2) : step, item.id === "geometry" ? step : 1);
     result.replaceChildren();
     if (!item.views) {
-      const weight = Number(control.value);
-      const product = 1 - weight;
+      const weight = step;
+      const product = Number((1 - weight).toFixed(2));
       const angle = Math.acos(product / (1 + weight)) * 180 / Math.PI;
       result.append(element("strong", "Weight " + weight + " · Angle " + angle.toFixed(1) + "°"),
         element("p", "Weighted inner product = 1 − " + weight + " = " + product + ". " +
@@ -59,8 +69,7 @@ function experiment(item) {
 
   }
   control.addEventListener("input", draw);
-  label.append(control);
-  box.append(label, picture, result);
+  box.append(control, picture, result);
   draw();
   return box;
 }

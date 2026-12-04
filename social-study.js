@@ -6,7 +6,7 @@ studyPanel.innerHTML = `<h4>How does productivity vary with time on social media
 <p>I plotted social media habits for our three-person data science project. Drag the slider to explore one hour group at a time.</p>
 <div class="usage-bars" aria-hidden="true"></div>
 <label for="usage-hour">Daily social media use</label> <output for="usage-hour"></output>
-<input id="usage-hour" type="range" min="0" max="17" step="1" value="3">
+<input id="usage-hour" type="range" min="0" max="17" step="0.01" value="3">
 <p class="usage-result" aria-live="polite"></p><small>Source · DSCI 1 team study, spring 2025 · 30,000 records. Bar height shows group size. Averages exclude missing scores.</small>`;
 document.querySelector("#interests").append(studyPanel);
 const usageSlider = studyPanel.querySelector("input");
@@ -18,7 +18,7 @@ for (const [count] of usageBins) {
   usageBars.append(bar);
 }
 function showUsageGroup() {
-  const hour = usageSlider.valueAsNumber;
+  const hour = Math.round(usageSlider.valueAsNumber);
   const [records, scored, mean] = usageBins[hour];
   const label = hour + " to under " + (hour + 1) + " hours";
   usageSlider.setAttribute("aria-valuetext", label);
@@ -28,3 +28,11 @@ function showUsageGroup() {
 }
 usageSlider.oninput = showUsageGroup;
 showUsageGroup();
+
+usageSlider.addEventListener("keydown", event => {
+  const direction = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  usageSlider.value = Math.round(usageSlider.valueAsNumber) + direction;
+  showUsageGroup();
+});

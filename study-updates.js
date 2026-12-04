@@ -7,7 +7,7 @@ const studyMeasures={
 };
 const selectMeasure=document.querySelector("#measure");
 function renderStudy(){
- const {values,unit,note}=studyMeasures[selectMeasure.value];
+ const {values,unit,note}=studyMeasures[selectMeasure.querySelector(":checked").value];
  const plot=document.querySelector(".quartiles"),output=document.querySelector("#stat-values");
  const pct=v=>100*(v-values[0])/(values[4]-values[0])+"%";
  plot.style.setProperty("--q1",pct(values[1]));plot.style.setProperty("--q3",pct(values[3]));plot.style.setProperty("--median",pct(values[2]));

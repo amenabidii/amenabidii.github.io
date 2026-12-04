@@ -179,7 +179,7 @@ section,details{scroll-margin-top:7rem}
 .course-lab summary strong,.course-lab summary small {display:block;margin:.5rem 1rem 0}
 .course-lab .course-cover {display:block;width:100%;height:auto;aspect-ratio:320/136;object-fit:cover;background:#10202d}
 .course-lab summary:hover strong {color:#9cf0e4}
-.course-lab details[open] {grid-column:1/-1}
+.course-lab details[open] {grid-column:auto}
 .course-lab details[open] .course-cover {max-height:8rem;object-fit:contain}
 .course-lab .experiment-art {display:block;width:min(100%,25rem);margin:.75rem auto}
 .course-lab .course-chart {display:grid;gap:.65rem}
@@ -202,3 +202,10 @@ section,details{scroll-margin-top:7rem}
 .hero-availability button {display:inline-flex;align-items:center;gap:.65em;max-width:100%;padding:.6em 1em;border:1px solid #236052;border-radius:2rem;background:#0a211f;color:#64e9af;font-family:inherit;font-weight:600;font-size:clamp(.8rem,1vw,1rem);line-height:1.35;text-align:left;cursor:pointer}
 .hero-availability button::before {content:"";width:.58em;height:.58em;flex:none;border-radius:50%;background:#25d99a}
 .hero-availability button:hover,.hero-availability button:focus-visible {background:#11332d;border-color:#64e9af}
+
+.study-options {display:flex;flex-wrap:wrap;gap:.4rem;min-width:0;border:0;margin:0;padding:0}
+.study-options legend {margin-bottom:.45rem}
+.study-options label {display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border:1px solid #436270;border-radius:.5rem;cursor:pointer;font-size:.87rem}
+.study-options label:has(:checked) {background:#163b39;color:#abf3df;border-color:#69c7ac}
+.study-options input[type=radio] {display:inline-block;width:auto;margin:0;accent-color:#68dbc3}
+.hero-availability button {appearance:none;background-color:#092a25;color:#91ffd3;border:1px solid #30796a}

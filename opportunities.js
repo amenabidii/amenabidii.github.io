@@ -11,10 +11,11 @@ function showInquiry(kind,project=""){
  inquiryKind=kind;selectedPilot=project;inquiryForm.reset();
  document.querySelector("#inquiry-title").textContent=project?"Invest in "+project:kind==="Hiring"?"Tell me about the position":"Letâ€™s build something together";
  document.querySelector("#inquiry-intro").textContent=project
-   ? "Where could this project go with a little backing? Take a look at the launch estimate, then tell me what you’d like to explore."
+   ? "Where could this project go with a little backing? Take a look at the launch estimate, then tell me what youâ€™d like to explore."
    : kind==="Hiring"
-     ? "What’s the first problem you’d hand me on day one? Tell me a little about the role, the team, and what we could work on together."
-     : "What’s an idea you keep coming back to? A half-built prototype or a question scribbled in your notes is a great place to start.";
+     ? "Whatâ€™s the first problem youâ€™d hand me on day one? Tell me a little about the role, the team, and what we could work on together."
+     : "Whatâ€™s an idea you keep coming back to? A half-built prototype or a question scribbled in your notes is a great place to start.";
+ document.querySelector("#inquiry-fit").hidden=Boolean(project);
  document.querySelector("#opportunity-label").textContent=kind==="Hiring"?"Organization and role":project?"Organization or area of interest":"Project or idea";
  document.querySelector("#brief-label").textContent=kind==="Hiring"?"Responsibilities, location and timing":project?"What would you like to discuss?":"Your idea, timing and how youâ€™d like to work together";
  document.querySelector("#inquiry-status").textContent="";

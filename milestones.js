@@ -8,9 +8,9 @@ const honors=[
  {result:"15+ performances",tag:"Music",name:"AUC Musicana",year:"Campus life",body:"I performed at more than 15 university events and received recognition from AUC President Ahmad Dallal.",action:"Lift the piano lid",room:"music"},
  {"tag": "Professional", "name": "Deloitte personal branding workshop", "result": "Workshop participant", "body": "I attended Deloitte’s personal branding workshop.", "image": "deloitte", "caption": "Deloitte personal branding workshop", "room": "work"},
  {"tag": "Recognition", "name": "Honored by the Tunisian ambassador", "result": "Recognition in Egypt", "body": "I was honored by the Tunisian ambassador in Egypt.", "image": "ambassador", "caption": "Honored by the Tunisian ambassador", "room": "campus"},
- {"tag": "Community", "name": "J2R · Jeunes des 2 Rives", "result": "Participation certificate", "body": "I participated in J2R and received a certificate of participation.", "image": "j2r", "caption": "J2R · Jeunes des 2 Rives", "room": "field"},
- {"tag": "Accessibility", "name": "Election accessibility observation", "result": "10 election centres", "body": "I documented barriers facing voters with disabilities at ten election centres in Tunisia.", "image": "", "caption": "Election accessibility observation", "room": "field"},
- {"tag": "Accessibility", "name": "Humanity & Inclusion", "result": "Field assessment", "body": "I visited public and private facilities and contributed observations and recommendations to the team’s accessibility report.", "image": "", "caption": "Humanity & Inclusion", "room": "research"},
+ {"tag": "Community", "name": "J2R · Jeunes des 2 Rives", "result": "Two youth exchanges", "body": "I coordinated an exchange with Moroccan participants in 2023 and co-led recycling workshops with French and Tunisian participants in 2024.", "image": "j2r", "caption": "J2R · Jeunes des 2 Rives", "room": "field", "year": "2023–2024", "details": ["September 2023 · Kasserine. During an eight-day exchange with Solidarité Laïque, I facilitated workshops on citizenship, preventing gender-based violence, and how young people can take part in international solidarity projects. We also held climate-awareness sessions.", "July–August 2024 · Tunis. In a two-week environmental exchange, we worked alongside residents to turn discarded plastic into useful objects and shared recycling practices they could use at home."]},
+ {"tag": "Accessibility", "name": "Election accessibility observation", "result": "10 polling centres", "body": "I observed ten polling centres in Kasserine to document barriers voters with disabilities could face during the election process.", "image": "", "caption": "Election accessibility observation", "room": "field", "year": "2023–2024", "details": ["From December 2023 to January 2024, I served as an election observer with the Organisation Tunisienne de Défense des Droits des Personnes Handicapés. My assignment focused on access to voting. I visited the centres and reported the barriers I observed to the organization."]},
+ {"tag": "Accessibility", "name": "Humanity & Inclusion", "result": "8+ facilities assessed", "body": "I contributed to إدماج, an inclusion project examining access to public and private facilities in Tunisia.", "image": "", "caption": "Humanity & Inclusion", "room": "research", "year": "2023–2024", "details": ["Between December 2023 and February 2024, I visited at least eight facilities as part of a field assessment with Humanity & Inclusion. I documented obstacles people with disabilities could encounter and contributed observations and recommendations to the team’s accessibility report."]},
 ];
 const highlights=document.querySelector("#honors-list");
 for(const h of honors){
@@ -26,6 +26,12 @@ for(const h of honors){
      const link=document.createElement("a");link.href="https://www.linkedin.com/feed/update/urn:li:activity:"+h.post+"/";
      link.textContent="View post";caption.append(" · ",link);
    }figure.append(image,caption);desc.append(figure);
+ }
+ if(h.details){
+   for(const text of h.details){
+     const paragraph=document.createElement("p");paragraph.textContent=text;desc.append(paragraph);
+   }
+   const source=document.createElement("a");source.href="https://www.linkedin.com/in/amenabidii/details/experience/";source.textContent="View my LinkedIn experience";desc.append(source);
  }
  if(h.tag==="Academics"){
    const note=document.createElement("p");note.textContent="In Tunisia’s 2024 national Computer Science baccalaureate, I earned 20/20 in algorithms and programming and 19.27/20 in information and communication technologies.";

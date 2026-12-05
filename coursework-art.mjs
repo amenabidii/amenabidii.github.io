@@ -17,7 +17,18 @@ function scene(id,n,extra){
  case "paint":return box(59,30,201,94,ink,blue)+box(80,52,45,44,"#4b7480",mint)+dot(157,80,20,pink)+(n>0?dot(200,80,20,pink):"")+path("M210 36l9 28-11-4-7 8z",gold,gold)+(n===2?path("M72 42h156v66H72z",gold):"");
  }
 }
+// These paths follow landmarks in each drawing; axes and data labels stay still.
+const motionPaths = {
+ sleep:"M134 113 H246", wasta:"M98 38 L178 70 H216",
+ "ai-learning":"M203 49 l4 4 8 -10", geometry:"M135 75 L169 41",
+ fawry:"M79 64 l40 -8 42 -12 57 -12", arabizi:"M45 101 H278",
+ database:"M102 73 h33 l36 -27", paint:"M81 96 V52 H125 V96 Z"
+};
+function trace(id,weight) {
+ const route=id==="geometry" ? "M135 75l34 -"+Math.sqrt(weight||1)*34 : motionPaths[id];
+ return `<style>.trace{stroke-dasharray:13 87;animation:travel 4s ease-in-out infinite}@keyframes travel{from{stroke-dashoffset:13}to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.trace{display:none}}</style><path class="trace" d="${route}" pathLength="100" fill="none" stroke="#c9fff0" stroke-linecap="round" stroke-width="2.2"/>`;
+}
 export function illustration(id,step=0,weight){
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="272" viewBox="0 0 320 136"><defs><pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#486171"/></pattern></defs><rect width="320" height="136" fill="#10202d"/><rect width="320" height="136" fill="url(#d)"/>${scene(id,step,weight)}</svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="272" viewBox="0 0 320 136"><defs><pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#486171"/></pattern></defs><rect width="320" height="136" fill="#10202d"/><rect width="320" height="136" fill="url(#d)"/>${scene(id,step,weight)}${trace(id,weight)}</svg>`;
  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }

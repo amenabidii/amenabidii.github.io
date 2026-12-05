@@ -1,4 +1,4 @@
-import { illustration } from "./coursework-art.mjs";
+import { illustration } from "./coursework-art.mjs?v=motion";
 import { miniLab } from "./coursework-labs.mjs";
 import { coursework } from "./coursework-data.mjs";
 

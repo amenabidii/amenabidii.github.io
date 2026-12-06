@@ -275,7 +275,20 @@ section,details{scroll-margin-top:7rem}
 .whatsapp-contact:is(:hover,:focus-visible) {background:#1b4034;border-color:#9ff0cc}
 .course-lab summary strong,#work .course-lab summary strong {font:400 clamp(1.06rem,1.45vw,1.32rem)/1.34 "Segoe UI",sans-serif;letter-spacing:normal}
 @media(prefers-reduced-motion:no-preference){
-  #work .cover,.event-photos img,.highlight-list figure>img {animation:portfolio-camera 12s ease-in-out infinite alternate;transform-origin:50% 55%}
+  #work .cover,.event-photos img,.highlight-list figure>img {animation:portfolio-camera 5.5s ease-in-out infinite alternate;transform-origin:50% 55%}
   #work details:nth-of-type(even) .cover,.event-photos figure:nth-child(even) img {animation-delay:-5s;transform-origin:42% 48%}
-  @keyframes portfolio-camera {from{transform:scale(1)}to{transform:translateY(-1px) scale(1.023)}}
+  @keyframes portfolio-camera {from{transform:scale(1)}to{transform:translate(1%, -1.5%) scale(1.075)}}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #work .cover,.course-cover,.event-photos img,.highlight-list figure>img {
+    transition:filter .4s ease,rotate .45s ease;
+  }
+  #work summary:hover .cover,.course-lab summary:hover .course-cover,.event-photos img:hover,.highlight-list figure>img:hover {
+    filter:brightness(1.12) saturate(1.18);rotate:-1deg;
+  }
+  .course-cover {animation:portfolio-camera 6s ease-in-out infinite alternate}
+  .course-lab details:nth-child(even) .course-cover {animation-delay:-3s}
+  .event-photos figure,.event-photos a {overflow:hidden}
+  .event-photos figcaption,.highlight-list figcaption {position:relative}
 }

@@ -24,11 +24,40 @@ const motionPaths = {
  fawry:"M79 64 l40 -8 42 -12 57 -12", arabizi:"M45 101 H278",
  database:"M102 73 h33 l36 -27", paint:"M81 96 V52 H125 V96 Z"
 };
+const movingParts = {
+  sleep: "rect,circle",
+  wasta: "circle",
+  "ai-learning": "path:nth-last-child(-n+3)",
+  geometry: "circle",
+  fawry: "rect:not(:first-child)",
+  arabizi: "rect",
+  database: "rect",
+  paint: "path:first-of-type"
+};
+function animateScene(id, markup) {
+  const effect = {sleep:"drive",fawry:"rise",paint:"cursor",geometry:"pulse"}[id] || "light";
+  return `<style>
+    @media(prefers-reduced-motion:no-preference){
+      .art :is(${movingParts[id]}){transform-box:fill-box;transform-origin:center;animation:${effect} 3.6s ease-in-out infinite}
+      .art rect:nth-of-type(2),.art path:nth-of-type(3),.art circle:nth-of-type(2){animation-delay:-.6s}
+      .art rect:nth-of-type(3),.art path:nth-of-type(4),.art circle:nth-of-type(3){animation-delay:-1.2s}
+      .art rect:nth-of-type(4){animation-delay:-1.8s}
+      .art rect:nth-of-type(5){animation-delay:-2.4s}
+      .art.bus :is(rect,circle){animation-delay:0s}
+      .art.finance rect{transform-origin:center bottom}
+    }
+    @keyframes drive{0%,100%{transform:translateX(-12px)}50%{transform:translateX(14px)}}
+    @keyframes cursor{0%,100%{transform:translate(0,0)}45%,55%{transform:translate(-53px,34px)}}
+    @keyframes rise{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.48)}}
+    @keyframes pulse{50%{transform:scale(1.6)}}
+    @keyframes light{0%,65%,100%{opacity:1}32%{opacity:.42;stroke:#fff}}
+  </style><g class="art ${id==="sleep"?"bus":id==="fawry"?"finance":""}">${markup}</g>`;
+}
 function trace(id,weight) {
  const route=id==="geometry" ? "M135 75l34 -"+Math.sqrt(weight||1)*34 : motionPaths[id];
- return `<style>.trace{stroke-dasharray:13 87;animation:travel 4s ease-in-out infinite}@keyframes travel{from{stroke-dashoffset:13}to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.trace{display:none}}</style><path class="trace" d="${route}" pathLength="100" fill="none" stroke="#c9fff0" stroke-linecap="round" stroke-width="2.2"/>`;
+ return `<style>.trace{stroke-dasharray:13 87;animation:travel 2.6s ease-in-out infinite}@keyframes travel{from{stroke-dashoffset:13}to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.trace{display:none}}</style><path class="trace" d="${route}" pathLength="100" fill="none" stroke="#c9fff0" stroke-linecap="round" stroke-width="2.2"/>`;
 }
 export function illustration(id,step=0,weight){
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="272" viewBox="0 0 320 136"><defs><pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#486171"/></pattern></defs><rect width="320" height="136" fill="#10202d"/><rect width="320" height="136" fill="url(#d)"/>${scene(id,step,weight)}${trace(id,weight)}</svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="272" viewBox="0 0 320 136"><defs><pattern id="d" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#486171"/></pattern></defs><rect width="320" height="136" fill="#10202d"/><rect width="320" height="136" fill="url(#d)"/>${animateScene(id,scene(id,step,weight))}${trace(id,weight)}</svg>`;
  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }

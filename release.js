@@ -8,6 +8,17 @@ layout: null
   try {
     if (localStorage.getItem(key) === revision) return;
   } catch { return; }
+  // Keep the landing scene clear and show the update as exploration begins.
+  if (window.scrollY < 100) {
+    await new Promise(resolve => {
+      function onExplore() {
+        if (window.scrollY < 100) return;
+        window.removeEventListener("scroll", onExplore);
+        resolve();
+      }
+      window.addEventListener("scroll", onExplore, {passive:true});
+    });
+  }
   let description = "There’s a new version of Amen’s portfolio to explore.";
   try {
     const response = await fetch("https://api.github.com/repos/amenabidii/amenabidii.github.io/commits/" + revision, {signal: AbortSignal.timeout(2500)});

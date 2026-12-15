@@ -55,16 +55,6 @@ function tick() { clock.textContent = cairoTime.format(new Date()); }
 tick();
 setInterval(tick, 15000);
 
-const sky = document.querySelector(".sky");
-for (let i = 0; i < 115; i++) {
-  const star = document.createElement("i");
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.transform = "scale(" + (.3 + Math.random() * .9) + ")";
-  star.style.animationDelay = -Math.random() * 12 + "s";
-  sky.append(star);
-}
-
 // Browsers without scroll timelines still get an entrance as each block appears.
 if (!CSS.supports("animation-timeline: view()") && "IntersectionObserver" in window) {
   const quiet=matchMedia("(prefers-reduced-motion: reduce)");

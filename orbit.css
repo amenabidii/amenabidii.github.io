@@ -91,9 +91,17 @@ header .resume:hover,.hero .play:hover{background:#69ffe11a;border-color:var(--m
 .scroll-cue span{position:relative;width:16px;height:24px;border:1px solid;border-radius:12px}
 .scroll-cue span::before{content:"";position:absolute;left:6px;top:5px;width:2px;height:5px;background:var(--mint);animation:descend 2s infinite}
 @keyframes descend{75%,100%{opacity:0;transform:translateY(7px)}}
-.sky{position:absolute;pointer-events:none;inset:0 0 33%;overflow:hidden;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
-.sky i{position:absolute;width:2px;height:2px;background:#d3fffc;box-shadow:0 0 6px 1px #73dfff70;padding:0;border-radius:50%;animation:twinkle 6s alternate infinite ease-in-out}
-@keyframes twinkle{from{opacity:.08}to{opacity:.9}}
+/* The painted layers use the same crop as the artwork underneath. */
+canvas.sky,canvas.motion-layer,canvas.constellations,canvas.wave-layer,#world-intro .window-lights{
+  position:absolute;pointer-events:none;background:none;inset:0;width:100%;height:100%
+}
+canvas.motion-layer{object-fit:cover;z-index:-2;transition:scale .7s cubic-bezier(.18,.7,.24,1)}
+#world-intro .window-lights{object-fit:cover;z-index:-1;image-rendering:pixelated}
+.award-art img{width:100%;height:100%;object-fit:cover}
+.award-art .motion-layer{z-index:0}
+canvas.constellations{position:fixed;z-index:-2}
+canvas.wave-layer{left:calc(50% - 50vw);width:100vw;height:min(100%,35rem);z-index:-1;opacity:.26;mask-image:linear-gradient(transparent,#000 35%,#000 60%,transparent)}
+#research .wave-layer{transform:scaleX(-1);opacity:.19}
 .stage{
   position:absolute;left:71.8%;bottom:18.1%;height:min(70%,51vw);aspect-ratio:1;
   transform:translateX(-50%);pointer-events:none;
@@ -145,6 +153,7 @@ main>section>small::before,.game-copy>small::before,.story-heading>small::before
 
 @media(max-width:1050px){
   .hero{background-size:auto,auto,135% 100%}
+  canvas.sky{width:135%;left:71.8%;transform:translateX(-71.8%)}
   .hero-copy::before{content:"";position:absolute;inset:-10% -15% -12% -20%;background:radial-gradient(ellipse,#01050b85 45%,transparent 72%);z-index:-1}
   .game-section{gap:4%;grid-template-columns:.72fr 1.25fr}
   .game-copy h2{font-size:3.5rem}
@@ -195,7 +204,7 @@ main>section>small::before,.game-copy>small::before,.story-heading>small::before
     content:"";position:absolute;inset:0 0 auto;height:var(--scene);
     background:linear-gradient(0deg,#04090f 0%,transparent 18%),url(media/scenes/cairo.webp) calc(50% - max(39.24vw,var(--scene)*.436)) bottom/max(180vw,var(--scene)*2) 100% no-repeat;
   }
-  .sky{height:calc(var(--scene)*.7)}
+  canvas.sky{width:max(180vw,var(--scene)*2);height:var(--scene);left:50%;transform:translateX(-71.8%)}
   .stage{left:50%;height:calc(var(--scene)*.69);bottom:auto;top:calc(var(--scene)*.127)}
   .stage .greeting{right:-5%;top:15%;font-size:.72rem}
   .poses{left:50%;top:calc(var(--scene)*.855);padding:3px}
@@ -229,7 +238,7 @@ main>section>small::before,.game-copy>small::before,.story-heading>small::before
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sky i{animation:none;opacity:.4}
+  canvas.sky,canvas.motion-layer,canvas.constellations,canvas.wave-layer,#world-intro .window-lights{display:none}
   .scroll-cue span::before,.availability span::after{animation:none}
   .hero *,header,*::after{transition:none}
 }
@@ -352,7 +361,7 @@ footer{padding-bottom:6rem}
 
 /* Light and movement carry from the stage into the archive. */
 :root{overflow-x:clip}
-body{background:radial-gradient(ellipse at 2% 35%,#07303c70,transparent 50%),radial-gradient(ellipse at 100% 84%,#112e5070,transparent 42%),#04090f;background-attachment:fixed}
+body{isolation:isolate;background:radial-gradient(ellipse at 2% 35%,#07303c70,transparent 50%),radial-gradient(ellipse at 100% 84%,#112e5070,transparent 42%),#04090f;background-attachment:fixed}
 .game-section,#work,#research,#achievements,#activities,#about,#contact{position:relative}
 .game-section::before,#research::before,#contact::before{
   content:"";position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;z-index:-1;
@@ -430,28 +439,17 @@ body{background:radial-gradient(ellipse at 2% 35%,#07303c70,transparent 50%),rad
   from{opacity:.05;translate:0 54px;scale:.965}
   to{opacity:1;translate:0 0;scale:1}
 }
-@keyframes drift-image{
-  from{transform:translateY(-4%) scale(1.14)}
-  to{transform:translateY(4%) scale(1.14)}
-}
 @keyframes ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes step-in{from{opacity:.1;translate:-32px 0}to{opacity:1;translate:0 0}}
-@keyframes pan-scene{from{object-position:43% 45%}to{object-position:57% 55%}}
-@keyframes drift-out{to{translate:0 19%;opacity:.1}}
 @keyframes float-pose{to{translate:0 -1.2%}}
 @media(prefers-reduced-motion:no-preference){
   .hero:not(.live) #amenos-stage{animation:float-pose 2s ease-in-out infinite alternate}
-  #work details[data-area]>summary>img,#course-research details>summary>img,.research-cover img,.chapter-image{
-    animation:pan-scene 8s ease-in-out alternate infinite
-  }
-  #work details[data-area]>summary:hover>img,#course-research summary:hover>img{scale:1.08}
+  #work details[data-area]>summary:hover>:is(img,.motion-layer),#course-research summary:hover>:is(img,.motion-layer){scale:1.08}
   .chapter-nav a{transition:color .3s,background .3s}
   .highlight-list summary{transition:translate .3s}
   .highlight-list summary:hover{translate:4px}
   @supports (animation-timeline:view()){
     .reading-progress{animation:ink linear both;animation-timeline:scroll(root)}
-    .hero{view-timeline-name:--landing}
-    .sky{animation:drift-out linear both;animation-timeline:--landing;animation-range:exit}
     .game-copy,#lab:not(.expanded),main>section[id]>h2,.archive-head,.course-lab h3,
     #work details[data-area],#course-research details,.research-grid article,.chapters article,.contact-copy,.hologram{
       animation:arrive-in-view linear both;animation-timeline:view();animation-range:entry 0% entry 32%;
@@ -460,9 +458,5 @@ body{background:radial-gradient(ellipse at 2% 35%,#07303c70,transparent 50%),rad
       animation-range:entry 0% entry 42%;
     }
     .highlight-list li{animation:step-in linear both;animation-timeline:view();animation-range:entry 0% entry 74%}
-    #work details[data-area]>summary>img,#course-research details>summary>img,.research-cover img,.chapter-image{
-      animation:drift-image linear both,pan-scene 8s ease-in-out alternate infinite;
-      animation-timeline:view(),auto;animation-range:cover,normal;
-    }
   }
 }

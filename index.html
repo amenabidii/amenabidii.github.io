@@ -24,7 +24,6 @@ layout: null
 <main>
 <div class="reading-progress" aria-hidden="true"></div>
 <section class="hero" aria-labelledby="hero-name">
-  <div class="sky" aria-hidden="true"></div>
   <div class="stage">
     <canvas id="amenos-stage" width="960" height="960" aria-hidden="true"></canvas>
     <button id="turn-amenos" type="button" title="Drag to turn Amenos" aria-label="Wave to Amenos. Drag or use the arrow keys to turn him." hidden></button>
@@ -100,7 +99,7 @@ layout: null
 <p id="stat-note"></p><p class="study-source">Source · Hacktivators, DSCI 2410 final project. <a href="https://www.kaggle.com/datasets/samxsam/human-cognitive-performance-analysis">Underlying dataset</a></p></figure></article>
 <article id="interests"><div class="research-cover"><img loading="lazy" src="media/scenes/vision.webp" alt=""><h3>How do machines perceive?</h3></div><p>I’m interested in computer vision, robot perception and neuro-inspired AI. My other research interests include trustworthy AI and human-centered technology.</p></article>
 </div><div class="course-lab" id="course-research"><h3>Research notebook</h3></div></section>
-<section id="achievements"><img class="award-art" loading="lazy" src="media/scenes/honors.webp" alt=""><small>HIGHLIGHTS</small><h2>Achievements<span>.</span></h2><ul id="honors-list" class="highlight-list"></ul></section><section id="activities"><small>Community</small><h2>Activities &amp; fieldwork<span>.</span></h2><p>My AUC activities and Tomorrow’s Leaders workshops are documented in my <a href="https://sites.google.com/aucegypt.edu/amensportfolio/home">semester portfolio</a>.</p><ul id="activities-list" class="highlight-list"></ul></section><section id="about" class="story">
+<section id="achievements"><div class="award-art"><img loading="lazy" src="media/scenes/honors.webp" alt=""></div><small>HIGHLIGHTS</small><h2>Achievements<span>.</span></h2><ul id="honors-list" class="highlight-list"></ul></section><section id="activities"><small>Community</small><h2>Activities &amp; fieldwork<span>.</span></h2><p>My AUC activities and Tomorrow’s Leaders workshops are documented in my <a href="https://sites.google.com/aucegypt.edu/amensportfolio/home">semester portfolio</a>.</p><ul id="activities-list" class="highlight-list"></ul></section><section id="about" class="story">
   <div class="story-heading">
     <small>EXTRACURRICULARS &amp; FIELDWORK</small>
     <h2>The other side of Amen<span>.</span></h2>
@@ -165,7 +164,7 @@ layout: null
 <button type="submit">Send to Amen</button><p id="send-status" role="status"></p> <button type="button" id="discard">Cancel</button>
 <span>Recipient · amenabidii@aucegypt.edu</span>
 </form></dialog>
-<script type="module" src="coursework.mjs?v={{ site.github.build_revision }}"></script><script defer src="release.js?v={{ site.github.build_revision }}"></script><script defer src="languages.js"></script><script defer src="fieldnotes.js?v=inquiry-refresh"></script><script src="amenos-client.js?v=quota" defer></script><script src="guide.js?v=grounded" defer></script><dialog id="inquiry" aria-labelledby="inquiry-title">
+<script type="module" src="coursework.mjs?v={{ site.github.build_revision }}"></script><script type="module" src="backgrounds.js?v={{ site.github.build_revision }}"></script><script defer src="release.js?v={{ site.github.build_revision }}"></script><script defer src="languages.js"></script><script defer src="fieldnotes.js?v=inquiry-refresh"></script><script src="amenos-client.js?v=quota" defer></script><script src="guide.js?v=grounded" defer></script><dialog id="inquiry" aria-labelledby="inquiry-title">
 <div class="inquiry-head"><h3 id="inquiry-title"></h3><button type="button" class="dismiss" aria-label="Close inquiry">×</button></div><div class="inquiry-scroll"><p id="inquiry-intro"></p>
 <dl id="inquiry-fit"><div><dt>What I bring</dt><dd>I build web apps with React and Node.js, and use Python and R to turn messy data into charts people can explore.</dd></div><div><dt>What I’m curious about</dt><dd>How do robots make sense of what they see? I’d love to explore computer vision, trustworthy AI, or a research question we could test together.</dd></div></dl><div id="funding"></div>
 <form id="inquiry-form"><label>Your name<input name="sender" autocomplete="name" maxlength="100" required></label>

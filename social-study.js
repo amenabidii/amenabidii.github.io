@@ -20,13 +20,27 @@ for (const [count] of usageBins) {
 function showUsageGroup() {
   const hour = Math.round(usageSlider.valueAsNumber);
   const [records, scored, mean] = usageBins[hour];
-  const label = hour + " to under " + (hour + 1) + " hours";
+  const label = hour === 0 ? "Under 1 hour" : hour + " to under " + (hour + 1) + " hours";
   usageSlider.setAttribute("aria-valuetext", label);
   studyPanel.querySelector("output").value = label;
   Array.from(usageBars.children).forEach((bar, i) => bar.classList.toggle("selected", i === hour));
   studyPanel.querySelector(".usage-result").textContent = records.toLocaleString() + " records in this group. Average productivity score: " + mean.toFixed(2) + " across " + scored.toLocaleString() + " recorded scores.";
 }
 usageSlider.oninput = showUsageGroup;
+function pointToGroup(event) {
+  const rect = usageBars.getBoundingClientRect();
+  const index = Math.floor((event.clientX - rect.left) / rect.width * usageBins.length);
+  usageSlider.value = Math.max(0, Math.min(usageBins.length - 1, index));
+  showUsageGroup();
+}
+usageBars.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  usageBars.setPointerCapture(event.pointerId);
+  pointToGroup(event);
+});
+usageBars.addEventListener("pointermove", event => {
+  if (usageBars.hasPointerCapture(event.pointerId)) pointToGroup(event);
+});
 showUsageGroup();
 
 usageSlider.addEventListener("keydown", event => {

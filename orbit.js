@@ -25,7 +25,7 @@ document.addEventListener("click", event => {
   if (!contactToggle.contains(event.target)) closeContact();
 });
 header.addEventListener("focusout", event => {
-  if (!header.contains(event.relatedTarget)) {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) {
     setMenu(false);
     closeContact();
   }
@@ -47,8 +47,9 @@ function trackSection() {
   for (const link of links) {
     const box = document.querySelector(link.hash).getBoundingClientRect();
     const marker = innerHeight * .35;
-    if (box.top <= marker && box.bottom > marker) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+    const active = box.top <= marker && box.bottom > marker;
+    if (active && !link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+    if (!active) link.removeAttribute("aria-current");
   }
 }
 trackSection();
@@ -184,7 +185,8 @@ function renderer(gl, image) {
 }
 
 let draw, visible = true, dragging = false, previousX = 0, distance = 0;
-let target = .22, rotation = target, angle = .38, targetAngle = angle;
+let target = 0, rotation = target, angle = .38, targetAngle = angle;
+let ambientSpin = .22;
 let frame = 0, last = 0;
 function requestDraw() {
   if (draw && !frame && visible && !document.hidden) frame = requestAnimationFrame(render);
@@ -195,17 +197,19 @@ function render(time) {
   if (!dragging && dt<32) return requestDraw();
   last = time;
   const automatic = !reduceMotion.matches && !dragging && !control.matches(":focus-visible");
-  if (automatic) target += dt/125000;
+  if (automatic) ambientSpin = (ambientSpin + dt/125000) % 1;
   const ease = reduceMotion.matches || dragging ? 1 : 1-Math.exp(-dt/110);
   rotation += (target-rotation)*ease;
   angle += (targetAngle-angle)*ease;
-  draw(rotation,angle);
+  draw(rotation+ambientSpin,angle);
   if (automatic || Math.abs(target-rotation)>.00001 || Math.abs(targetAngle-angle)>.0001) requestDraw();
 }
 function turn(delta) {
   orbit.classList.add("touched");
   target += delta;
-  control.setAttribute("aria-valuenow",Math.round(((target-.22)%1+1)%1*360));
+  const degrees = target === 1 ? 360 : Math.round(((target%1+1)%1)*360);
+  control.setAttribute("aria-valuenow",degrees);
+  control.setAttribute("aria-valuetext",degrees + " degrees");
   requestDraw();
 }
 control.addEventListener("pointerdown",event => {
@@ -227,7 +231,7 @@ control.addEventListener("pointerup",event => {
 control.addEventListener("lostpointercapture",() => { dragging = false; requestDraw(); });
 control.addEventListener("blur",requestDraw);
 control.addEventListener("keydown",event => {
-  const amount = {ArrowLeft:-1/24,ArrowDown:-1/24,ArrowRight:1/24,ArrowUp:1/24,Home:.22-target,End:1.22-target}[event.key];
+  const amount = {ArrowLeft:-1/24,ArrowDown:-1/24,ArrowRight:1/24,ArrowUp:1/24,Home:-target,End:1-target}[event.key];
   if (amount === undefined) return;
   event.preventDefault();
   event.stopPropagation();

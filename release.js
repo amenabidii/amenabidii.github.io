@@ -42,5 +42,5 @@ layout: null
   notice.append(heading, copy, close);
   document.body.append(notice);
   try { localStorage.setItem(key, revision); } catch {}
-  setTimeout(() => { if (!notice.matches(":focus-within, :hover")) notice.remove(); }, 14000);
+  setTimeout(() => { if (!notice.matches(":focus-within, :hover")) notice.remove(); }, 6500);
 })();

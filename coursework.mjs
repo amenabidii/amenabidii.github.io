@@ -77,6 +77,7 @@ function experiment(item) {
 for (const item of coursework) {
   const card = element("details");
   card.id = item.id + "-study";
+  if (item.area === "work") card.dataset.area = item.type.startsWith("C++") ? "cpp" : "data";
   const summary = element("summary");
   const cover = element("img");
   cover.src = illustration(item.id,1,1); cover.className="course-cover";cover.alt="";
@@ -95,4 +96,58 @@ for (const item of coursework) {
   link.href = "media/coursework/" + item.id + ".pdf";
   card.append(link);
   document.querySelector("#course-" + item.area).append(card);
+}
+
+const archive = document.querySelector("#work");
+const filters = archive.querySelector(".project-filters");
+const projects = Array.from(archive.querySelectorAll("details[data-area]"));
+function filterWork(area) {
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.area === area));
+  }
+  for (const card of projects) {
+    card.hidden = area !== "all" && card.dataset.area !== area;
+  }
+  archive.classList.toggle("filtered", area !== "all");
+}
+for (const button of filters.children) {
+  const area = button.dataset.area;
+  const count = projects.filter(card => area === "all" || card.dataset.area === area).length;
+  button.append(element("span", count));
+  button.onclick = () => filterWork(area);
+}
+filters.hidden = false;
+
+// Reveal linked projects before the browser tries to scroll to them.
+function revealProject(hash) {
+  const card = projects.find(project => "#" + project.id === hash);
+  if (!card) return;
+  if (card.hidden) filterWork("all");
+  card.open = true;
+}
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) revealProject(link.hash);
+});
+window.addEventListener("hashchange", () => revealProject(location.hash));
+revealProject(location.hash);
+
+const tilt = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+for (const card of document.querySelectorAll("#work details[data-area], #course-research details")) {
+  function resetTilt() {
+    card.style.removeProperty("--pitch");
+    card.style.removeProperty("--yaw");
+  }
+  card.addEventListener("pointermove", event => {
+    if (card.open || !tilt.matches) return;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    card.style.setProperty("--pitch", (0.5 - y) * 7 + "deg");
+    card.style.setProperty("--yaw", (x - 0.5) * 9 + "deg");
+    card.style.setProperty("--shine-x", x * 100 + "%");
+    card.style.setProperty("--shine-y", y * 100 + "%");
+  });
+  card.addEventListener("pointerleave", resetTilt);
+  card.addEventListener("toggle", resetTilt);
 }

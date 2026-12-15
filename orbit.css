@@ -387,6 +387,24 @@ body{background:radial-gradient(ellipse at 2% 35%,#07303c70,transparent 50%),rad
 .highlight-list .award-result{font:500 .92rem "DM Sans",sans-serif;letter-spacing:0}
 .highlight-list li>details>summary::after{color:var(--mint);font:1.1rem var(--mono)}
 .highlight-list li:has(details[open]){background:linear-gradient(100deg,#043d451c,#174c5a24)}
+#honors-list figure.recognition-story{
+  display:grid;grid-template-columns:auto minmax(0,1fr);max-width:63rem;
+  gap:clamp(20px,3vw,44px);margin:1.5rem 0 .7rem;
+  background:linear-gradient(110deg,#0e2534,#07131f);border:var(--hairline);border-radius:16px;box-shadow:none;
+}
+#honors-list .recognition-story>img{width:clamp(200px,20vw,238px);max-height:none;animation:none}
+#honors-list .recognition-story>figcaption{
+  display:block;margin:0;padding:1.5rem 2rem 1.5rem 0;border:0;
+  font:400 1rem/1.55 "DM Sans",sans-serif;letter-spacing:0
+}
+.recognition-story strong{color:#f2fcff;font:550 clamp(1.35rem,2.1vw,1.9rem) var(--display);letter-spacing:-.035em}
+.recognition-story figcaption p{margin:.8em 0}
+.recognition-story a{color:var(--mint);font-weight:500}
+@media(max-width:740px){
+  #honors-list figure.recognition-story{grid-template-columns:1fr;gap:0;padding:1rem}
+  #honors-list .recognition-story>img{width:min(100%,190px);justify-self:center}
+  #honors-list .recognition-story>figcaption{padding:1rem 0 0}
+}
 #about .story-heading h2{max-width:11ch}
 .story-heading{top:max(92px,10vh)}
 .chapter-frame{isolation:isolate;overflow:hidden;position:relative;aspect-ratio:2.36;border-radius:16px;margin-bottom:1.8rem;border:var(--hairline)}

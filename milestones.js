@@ -7,7 +7,20 @@ const honors=[
  {image:"finomics",caption:"Finomics stock market simulation at AUC",post:"7510346015758036992",result:"Top five · 22% return",tag:"Finance",name:"Finomics simulation",year:"2026",body:"Across ten simulated trading sessions, I managed a virtual EGP 250,000 portfolio, returned 22% and finished in the top five.",action:"Read the trading journal",room:"work"},
  {result:"15+ performances",tag:"Music",name:"AUC Musicana",year:"Campus life",body:"I performed at more than 15 university events and received recognition from AUC President Ahmad Dallal.",action:"Lift the piano lid",room:"music"},
  {"tag": "Professional", "name": "Deloitte personal branding workshop", "result": "Workshop participant", "body": "I attended Deloitte’s personal branding workshop.", "image": "deloitte", "caption": "Deloitte personal branding workshop", "room": "work"},
- {"tag": "Recognition", "name": "Honored by the Tunisian ambassador", "result": "Recognition in Egypt", "body": "I was honored by the Tunisian ambassador in Egypt.", "image": "ambassador", "caption": "Honored by the Tunisian ambassador", "room": "campus"},
+ {
+   tag:"Recognition", name:"Honored by the Tunisian ambassador", result:"Academic distinction",
+   body:"The ambassador recognized me as one of the few Tunisians who earned excellent honors in the Baccalaureate (18.15/20) and won a fully funded Tomorrow’s Leaders scholarship to study in Egypt.",
+   image:"ambassador", caption:"With Tunisia’s ambassador to Egypt", room:"campus",
+   story:{
+     heading:"From Kasserine to Cairo",
+     paragraphs:[
+       "In 2024, I ranked first in my region and 30th among 6,800 students nationwide in Tunisia’s Computer Science Baccalaureate.",
+       "A year later, I was selected from more than 1,000 Tunisian applicants for Tomorrow’s Leaders, a competitive undergraduate scholarship for students across the Middle East and North Africa. It brought me to the American University in Cairo to study data science."
+     ],
+     link:"https://www.aucegypt.edu/admissions/scholarships/tomorrows-leaders-undergraduate-program",
+     label:"About Tomorrow’s Leaders at AUC"
+   }
+ },
  {"tag": "Community", "name": "J2R · Jeunes des 2 Rives", "result": "Two youth exchanges", "body": "I coordinated an exchange with Moroccan participants in 2023 and co-led recycling workshops with French and Tunisian participants in 2024.", "image": "j2r", "caption": "J2R · Jeunes des 2 Rives", "room": "field", "year": "2023–2024", "details": ["September 2023 · Kasserine. During an eight-day exchange with Solidarité Laïque, I facilitated workshops on citizenship, preventing gender-based violence, and how young people can take part in international solidarity projects. We also held climate-awareness sessions.", "July–August 2024 · Tunis. In a two-week environmental exchange, we worked alongside residents to turn discarded plastic into useful objects and shared recycling practices they could use at home."]},
  {"tag": "Accessibility", "name": "Election accessibility observation", "result": "10 polling centres", "body": "I observed ten polling centres in Kasserine to document barriers voters with disabilities could face during the election process.", "image": "", "caption": "Election accessibility observation", "room": "field", "year": "2023–2024", "details": ["From December 2023 to January 2024, I served as an election observer with the Organisation Tunisienne de Défense des Droits des Personnes Handicapés. My assignment focused on access to voting. I visited the centres and reported the barriers I observed to the organization."]},
  {"tag": "Accessibility", "name": "Humanity & Inclusion", "result": "8+ facilities assessed", "body": "I contributed to إدماج, an inclusion project examining access to public and private facilities in Tunisia.", "image": "", "caption": "Humanity & Inclusion", "room": "research", "year": "2023–2024", "details": ["Between December 2023 and February 2024, I visited at least eight facilities as part of a field assessment with Humanity & Inclusion. I documented obstacles people with disabilities could encounter and contributed observations and recommendations to the team’s accessibility report."]},
@@ -21,7 +34,21 @@ for(const h of honors){
  title.textContent=h.year?h.name+" · "+h.year:h.name;blurb.className="award-blurb";blurb.textContent=h.body;summary.append(tag,title,result,blurb);desc.append(summary);li.append(desc);if(h.image){
    const figure=document.createElement("figure"),image=document.createElement("img"),caption=document.createElement("figcaption");
    image.src="honors/"+h.image+".webp";image.alt=h.caption;image.loading="lazy";
-   caption.textContent=h.caption;
+   if(h.story){
+     figure.className="recognition-story";
+     const heading=document.createElement("strong");
+     heading.textContent=h.story.heading;
+     caption.append(heading);
+     for(const text of h.story.paragraphs){
+       const paragraph=document.createElement("p");
+       paragraph.textContent=text;
+       caption.append(paragraph);
+     }
+     const link=document.createElement("a");
+     link.href=h.story.link;
+     link.textContent=h.story.label;
+     caption.append(link);
+   }else caption.textContent=h.caption;
    if(h.post){
      const link=document.createElement("a");link.href="https://www.linkedin.com/feed/update/urn:li:activity:"+h.post+"/";
      link.textContent="View post";caption.append(" · ",link);

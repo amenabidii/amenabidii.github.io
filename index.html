@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090e14"><meta name="description" content="Mohamed Amen Allah Abidi’s selected software, data science and field research projects."><title>Mohamed Amen Allah Abidi — Software &amp; Data</title><link rel="icon" type="image/svg+xml" href="amenos-face.svg"><link rel="stylesheet" href="style.css?v=night-room"><link rel="preload" href="media/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="media/horizon.jpg" as="image"><link rel="stylesheet" href="orbit.css?v={{ site.github.build_revision }}"><script type="module" src="orbit.js?v={{ site.github.build_revision }}"></script><base target="_blank"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090e14"><meta name="description" content="Mohamed Amen Allah Abidi’s selected software, data science and field research projects."><title>Mohamed Amen Allah Abidi — Software &amp; Data</title><link rel="icon" type="image/svg+xml" href="amenos-face.svg"><link rel="stylesheet" href="style.css?v=night-room"><link rel="preload" href="media/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="media/scenes/cairo.webp" as="image"><link rel="stylesheet" href="orbit.css?v={{ site.github.build_revision }}"><script type="module" src="orbit.js?v={{ site.github.build_revision }}"></script><script type="module" src="amenos-stage.js?v={{ site.github.build_revision }}"></script><base target="_blank"></head><body>
 <a class="skip" href="#work">Skip to projects</a>
 <header>
   <a class="brand" href="#" target="_self"><img src="amenos-face.svg" width="32" height="32" alt="">amenabidii</a>
@@ -25,10 +25,14 @@ layout: null
 <div class="reading-progress" aria-hidden="true"></div>
 <section class="hero" aria-labelledby="hero-name">
   <div class="sky" aria-hidden="true"></div>
-  <div class="orbit">
-    <canvas id="planet" width="1200" height="840" aria-hidden="true"></canvas>
-    <div id="rotation" role="slider" tabindex="0" aria-label="Rotate the planet" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" hidden></div>
-    <div class="orbit-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8C-1 10 0 16 12 16s13-6 7-8M8 12l4 4-4 4"/><circle cx="12" cy="7" r="4"/></svg>Drag to rotate</div>
+  <div class="stage">
+    <canvas id="amenos-stage" width="960" height="960" aria-hidden="true"></canvas>
+    <button id="turn-amenos" type="button" title="Drag to turn Amenos" aria-label="Wave to Amenos. Drag or use the arrow keys to turn him." hidden></button>
+  </div>
+  <div class="poses" role="group" aria-label="Animate Amenos">
+    <button type="button" data-pose="wave" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.8 12.5-4-7a1.5 1.5 0 0 1 2.6-1.4L11 10m-1 0L7.5 5a1.5 1.5 0 0 1 2.6-1.4l3.5 6m0 0-2-3.6a1.5 1.5 0 0 1 2.6-1.5l4.4 7a6.6 6.6 0 0 1-9.9 8.6L3 14a1.6 1.6 0 0 1 2-2.4l3 2M17 2q4 1 5 6M2 18q.6 2.5 4 4"/></svg>Wave</button>
+    <button type="button" data-pose="code" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>Code</button>
+    <button type="button" data-pose="music" title="Play a short piano phrase" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.7" rx="3.2" ry="2.7"/><ellipse cx="17.8" cy="15.6" rx="3.2" ry="2.7"/></svg>Piano</button>
   </div>
   <div class="hero-copy">
     <button class="availability" type="button" data-inquiry="Hiring" aria-haspopup="dialog"><span></span>Seeking an internship · Jun–Aug 2027</button>

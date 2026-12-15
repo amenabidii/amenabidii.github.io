@@ -80,7 +80,8 @@ for (const item of coursework) {
   if (item.area === "work") card.dataset.area = item.type.startsWith("C++") ? "cpp" : "data";
   const summary = element("summary");
   const cover = element("img");
-  cover.src = illustration(item.id,1,1); cover.className="course-cover";cover.alt="";
+  cover.loading = "lazy";
+  cover.src = "media/scenes/" + item.id + ".webp"; cover.className="course-cover";cover.alt="";
   summary.append(cover,element("strong", item.title),element("small", item.type));
   card.append(summary, element("p", item.text), experiment(item));
   const lab=miniLab(item.id); if(lab) card.append(lab);

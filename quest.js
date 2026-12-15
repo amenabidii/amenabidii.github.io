@@ -11,7 +11,7 @@ const scores={
 let bachActive=false,guitarActive=false;
 function music(){
  clearTimeout(musicTimer);melodyStep=0;
- const audible=started&&!muted&&!document.hidden;
+ const audible=started&&!muted&&!document.hidden&&!stopStagePiano;
  syncPiano(audible&&bachActive&&room!=="memory6");
  playSong(audible ? (guitarActive ? "flamenco" : bachActive && room==="memory6" ? "oblivion-concert" : null) : null);
  function next(){

@@ -229,34 +229,41 @@ greeting.className="greeting";
 greeting.hidden=true;
 greeting.textContent="Hi, I’m Amenos!";
 stage.append(greeting);
-let hideGreeting, sound, phrase;
+let hideGreeting, sound;
+const pianoButton = document.querySelector('.poses [data-pose="music"]');
 
-// A brief, user-triggered piano phrase. No sound plays on page load.
-function playPhrase() {
-  if(!window.AudioContext) return;
+function endPerformance() {
+  if (!stopStagePiano) return;
+  stopStagePiano();
+  stopStagePiano = null;
+  sound.suspend().catch(()=>{});
+  pianoButton.querySelector("span").textContent = "Piano";
+  pianoButton.title = "Play G Minor Bach";
+  showPose("wave",false);
+  if (started) music();
+}
+
+function playPerformance() {
+  if (!window.AudioContext) return;
   sound ??= new AudioContext();
-  sound.resume().catch(()=>{});
-  const output=sound.createGain();
-  output.connect(sound.destination);
-  phrase=output;
-  const start=sound.currentTime+.025;
-  [55,62,67,70,74,79,77,74,70,67].forEach((note,i)=>{
-    const at=start+i*.155;
-    const frequency=440*2**((note-69)/12);
-    const volume=sound.createGain();
-    volume.connect(output);
-    volume.gain.setValueAtTime(0,at);
-    volume.gain.linearRampToValueAtTime(.048,at+.009);
-    volume.gain.exponentialRampToValueAtTime(.0001,at+1.15);
-    const key=sound.createOscillator();
-    key.type="triangle";
-    key.frequency.value=frequency;
-    key.connect(volume);
-    key.start(at);
-    key.stop(at+1.2);
-    if(i===9) key.onended=()=>{output.disconnect();if(phrase===output) phrase=null;};
+  const session = playBach(sound, endPerformance);
+  stopStagePiano = session;
+  if (started) music();
+  pianoButton.querySelector("span").textContent = "Stop";
+  pianoButton.title = "Stop G Minor Bach";
+  sound.resume().catch(() => {
+    if (session === stopStagePiano) endPerformance();
   });
 }
+
+// Hand sound back to the game when someone starts it or resumes playing.
+const game = document.querySelector("#lab");
+for (const event of ["pointerdown","keydown","click"]) {
+  game.addEventListener(event,endPerformance,true);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden) endPerformance();});
+window.addEventListener("pagehide",endPerformance);
+
 function requestDraw() {
   if(draw && active && !pending && !document.hidden) pending=requestAnimationFrame(render);
 }
@@ -276,18 +283,23 @@ function render(now) {
   draw(time,yaw,gazeX,gazeY,pose,hello);
   if(!quiet.matches) requestDraw();
 }
-function selectPose(next) {
+function showPose(next, greet) {
   pose=next;
   stage.dataset.pose=pose;
   clearTimeout(hideGreeting);
-  greeting.hidden=pose!=="wave";
+  greeting.hidden=!greet;
   if(!greeting.hidden) hideGreeting=setTimeout(()=>{greeting.hidden=true;},2100);
   waveAt=performance.now();
   for(const button of controls) button.setAttribute("aria-pressed", String(button.dataset.pose===pose));
   spin=Math.round(spin/(2*Math.PI))*2*Math.PI;
   requestDraw();
-  if(phrase) phrase.gain.setTargetAtTime(0,sound.currentTime,.02);
-  if(pose==="music") playPhrase();
+}
+function selectPose(next) {
+  const stopping=next==="music" && stopStagePiano;
+  endPerformance();
+  if(stopping) return;
+  showPose(next,next==="wave");
+  if(pose==="music") playPerformance();
 }
 // A touch immediately after a swipe may finish without a synthetic click.
 for (const button of controls) {
